@@ -152,6 +152,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y qemu-system-x86 qemu-utils genisoimage acl
           test -c /dev/kvm
+          # Installing QEMU makes udev re-apply the /dev/kvm rules, which can
+          # drop an ACL set too early. A rule that opens /dev/kvm to every
+          # user survives that, so every VM of a multi-VM lab can start.
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           test -r /dev/kvm && test -w /dev/kvm
           # QEMU user-mode networking originates traffic from the runner.
