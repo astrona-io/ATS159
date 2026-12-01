@@ -142,7 +142,7 @@ jobs:
       - name: Install astrona
         run: |
           mkdir -p "$HOME/bin"
-          curl -fsSLo "$HOME/bin/astrona" "https://github.com/astrona-io/astrona-cli/releases/download/v${ASTRONA_VERSION}/astrona-linux-amd64"
+          curl --retry 5 --retry-all-errors --retry-delay 5 -fsSLo "$HOME/bin/astrona" "https://github.com/astrona-io/astrona-cli/releases/download/v${ASTRONA_VERSION}/astrona-linux-amd64"
           echo "${ASTRONA_SHA256}  $HOME/bin/astrona" | sha256sum -c -
           chmod +x "$HOME/bin/astrona"
           echo "$HOME/bin" >>"$GITHUB_PATH"
@@ -168,7 +168,7 @@ jobs:
       # astrona pulls an "oci" qemu image (ghcr.io/...) with the oras CLI.
       - name: Install oras
         run: |
-          curl -fsSLo "$RUNNER_TEMP/oras.tar.gz" "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_amd64.tar.gz"
+          curl --retry 5 --retry-all-errors --retry-delay 5 -fsSLo "$RUNNER_TEMP/oras.tar.gz" "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_amd64.tar.gz"
           echo "${ORAS_SHA256}  $RUNNER_TEMP/oras.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/oras.tar.gz" -C "$HOME/bin" oras
           oras version
