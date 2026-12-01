@@ -138,7 +138,7 @@ $ sudo ip route replace 10.30.2.0/24 via 10.30.1.1
 > On Fedora and RHEL, `ping`, `tracepath` and `ip` work the same. Install `traceroute` with `sudo dnf install traceroute`.
 
 > [!TIP]
-> **Why this matters for cloud native:** inside a pod, `ip route` and `ip route get` work the same way. A pod usually has one default route through its node. When a pod cannot reach a service, `ip route get` and `ping` from a debug container tell you whether the problem is the path or the program.
+> **Why this matters for Cloud Native:** inside a pod, `ip route` and `ip route get` work the same way. A pod usually has one default route through its node. When a pod cannot reach a service, `ip route get` and `ping` from a debug container tell you whether the problem is the path or the program.
 
 You can now test a path with `ping`, see the chosen route with `ip route get`, list the routers with `traceroute` or `tracepath`, and tell a missing route (`Network is unreachable`) from a wrong or dead next hop (`Destination Host Unreachable`).
 

@@ -119,7 +119,7 @@ The local port `47416` is picked by the system and differs on your playground. E
 > On Fedora and RHEL, `curl` works the same way, and `-v` prints the same three kinds of lines. Only the version in the `User-Agent` header differs.
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes checks many containers with an HTTP request to a path such as `/healthz`, and treats a status code from 200 to 399 as healthy. When a probe fails, run the same request with `curl -v` from inside the cluster to see the status code and the body the probe got.
+> **Why this matters for Cloud Native:** Kubernetes checks many containers with an HTTP request to a path such as `/healthz`, and treats a status code from 200 to 399 as healthy. When a probe fails, run the same request with `curl -v` from inside the cluster to see the status code and the body the probe got.
 
 You now know that an HTTP exchange is one request and one response, each with a first line, headers, an empty line and an optional body. You can read them in the output of `curl -v`, and you can tell an HTTP error from a connection that never opened. The next page looks closer at the status codes and headers.
 

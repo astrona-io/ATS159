@@ -47,8 +47,8 @@ Strict guidelines:
 - **Ubuntu first, Fedora in a note.** Commands are for Ubuntu 24.04. Where
   Fedora or RHEL differ (package names, `firewalld`, NetworkManager), add a
   short `> [!NOTE]` with the Fedora/RHEL equivalent.
-- **Why this matters for cloud native.** Where it helps, end a part with a
-  short `> [!TIP]` that starts with "**Why this matters for cloud native:**"
+- **Why this matters for Cloud Native.** Where it helps, end a part with a
+  short `> [!TIP]` that starts with "**Why this matters for Cloud Native:**"
   and links the topic to containers or Kubernetes (Service names and DNS
   search domains, `docker run -p` and NAT, Pod IP addresses).
 - **Know which file you are in.** A module has a short landing page, a few

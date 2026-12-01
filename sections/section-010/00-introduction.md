@@ -1,6 +1,6 @@
 # HTTP, Load Balancing And Troubleshooting
 
-Most traffic in a cloud native system is web traffic. A browser asks a web server for a page, one service asks another for data, and a health check asks a container whether it is alive. All of them speak HTTP. When one of these requests fails, you need to see exactly what was sent and what came back, and you need a plan to find where along the path it broke.
+Most traffic in a Cloud Native system is web traffic. A browser asks a web server for a page, one service asks another for data, and a health check asks a container whether it is alive. All of them speak HTTP. When one of these requests fails, you need to see exactly what was sent and what came back, and you need a plan to find where along the path it broke.
 
 The section starts with HTTP itself. HTTP (Hypertext Transfer Protocol) is the protocol of the web: a client sends a request, and a server sends back a response. You read a full exchange with `curl -v`, learn the parts of a request and a response, and learn what the common status codes and headers mean.
 

@@ -1,6 +1,6 @@
 # Proxies And Load Balancers
 
-A cloud native application rarely answers on its own. A request from a user first reaches a reverse proxy, and the proxy passes it to one of several copies of the application. In Kubernetes, an ingress controller and a gateway do this job. When a request fails, you need to know whether it failed at the proxy or at the server behind it.
+A Cloud Native application rarely answers on its own. A request from a user first reaches a reverse proxy, and the proxy passes it to one of several copies of the application. In Kubernetes, an ingress controller and a gateway do this job. When a request fails, you need to know whether it failed at the proxy or at the server behind it.
 
 This module builds a reverse proxy with nginx, step by step. First the proxy passes every request to one web server. Then it spreads the requests over two web servers and keeps working when one of them stops.
 

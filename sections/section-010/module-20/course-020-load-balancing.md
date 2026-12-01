@@ -131,7 +131,7 @@ A layer 4 load balancer works with TCP connections only. It picks a backend for 
 > On Fedora and RHEL, the nginx configuration and the `upstream` block are the same. The error log is at `/var/log/nginx/error.log` as well, and `sudo journalctl -u nginx` shows messages from the service itself.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes Service is a layer 4 load balancer: kube-proxy spreads TCP connections over the pods. An ingress controller or a gateway is a layer 7 load balancer in front of it. A `502` or `503` from the ingress means the pods behind it did not answer, so look at the pods, not at the ingress.
+> **Why this matters for Cloud Native:** a Kubernetes Service is a layer 4 load balancer: kube-proxy spreads TCP connections over the pods. An ingress controller or a gateway is a layer 7 load balancer in front of it. A `502` or `503` from the ingress means the pods behind it did not answer, so look at the pods, not at the ingress.
 
 You can now spread requests over a group of servers with an `upstream` block, give a server more weight, and read what nginx does when one or all servers stop. A `502` with `no live upstreams` in the error log points at the backends.
 

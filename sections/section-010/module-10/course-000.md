@@ -1,6 +1,6 @@
 # HTTP Basics
 
-Almost every service you meet in a cloud native system speaks HTTP. A browser loads a page with it, one program calls the API of another with it, and Kubernetes asks a container whether it is healthy with it. When such a call fails, the first job is to see exactly what the client sent and what the server answered. This module teaches you to read that exchange.
+Almost every service you meet in a Cloud Native system speaks HTTP. A browser loads a page with it, one program calls the API of another with it, and Kubernetes asks a container whether it is healthy with it. When such a call fails, the first job is to see exactly what the client sent and what the server answered. This module teaches you to read that exchange.
 
 You use one tool for all of it: `curl`, a command-line HTTP client that ships with Ubuntu. With the `-v` option, `curl` prints every line of the request it sends and every line of the response it gets. You learn to read the request line, the headers, the status line and the body.
 

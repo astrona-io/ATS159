@@ -149,7 +149,7 @@ Everything on this page used plain HTTP on port `8080`. Real websites use HTTPS:
 > On Fedora and RHEL, the default nginx page and the `Server` header show a different version, but the status codes and headers mean the same on every system.
 
 > [!TIP]
-> **Why this matters for cloud native:** the status code tells you which side to look at. A `4xx` code from a Kubernetes service points to the request or the path you used. A `502` or `503` from an ingress controller points to the pods behind it: they are not ready, or they do not listen on the port the service names.
+> **Why this matters for Cloud Native:** the status code tells you which side to look at. A `4xx` code from a Kubernetes service points to the request or the path you used. A `502` or `503` from an ingress controller points to the pods behind it: they are not ready, or they do not listen on the port the service names.
 
 You now know the five classes of status codes, the headers `Host`, `Content-Type`, `Content-Length` and `Location`, and how to see them with `curl -I`, `curl -i` and `curl -L`. With these, you can tell in one command whether a request worked, moved, was wrong, or hit a broken server.
 

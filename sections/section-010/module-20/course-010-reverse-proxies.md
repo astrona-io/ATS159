@@ -146,7 +146,7 @@ To undo the proxy, remove the file with `sudo rm /etc/nginx/conf.d/relay.conf` a
 > On Fedora and RHEL, install nginx with `sudo dnf install nginx` and start it with `sudo systemctl enable --now nginx`. nginx reads `/etc/nginx/conf.d/*.conf` there as well. SELinux blocks nginx from opening connections to backends until you run `sudo setsebool -P httpd_can_network_connect 1`.
 
 > [!TIP]
-> **Why this matters for cloud native:** an ingress controller in Kubernetes is a reverse proxy, often nginx itself. Its configuration is generated from Ingress objects, but it still uses `proxy_pass` and `X-Forwarded-For` underneath. Pods behind it see the address of the ingress controller unless they read that header.
+> **Why this matters for Cloud Native:** an ingress controller in Kubernetes is a reverse proxy, often nginx itself. Its configuration is generated from Ingress objects, but it still uses `proxy_pass` and `X-Forwarded-For` underneath. Pods behind it see the address of the ingress controller unless they read that header.
 
 You can now put nginx in front of a web server with `proxy_pass`, check the configuration with `nginx -t`, reload it without losing requests, and pass the client address on with `X-Forwarded-For`. A request through a proxy uses two connections, and the proxy can change the headers of both.
 

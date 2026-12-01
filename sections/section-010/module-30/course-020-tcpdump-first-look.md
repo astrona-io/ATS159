@@ -124,7 +124,7 @@ $ sudo ip netns exec beacon nft delete table inet guard
 > On Fedora and RHEL, `tcpdump` and `nc` (from the `nmap-ncat` package) work the same, but the `nc` messages are worded differently. firewalld manages nftables there; use `sudo firewall-cmd --list-all` to see its rules.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes NetworkPolicy that blocks traffic usually drops the packets, so a client sees a timeout, not a refusal. A `Connection refused` from a pod address means the program in the pod does not listen on that port.
+> **Why this matters for Cloud Native:** a Kubernetes NetworkPolicy that blocks traffic usually drops the packets, so a client sees a timeout, not a refusal. A `Connection refused` from a pod address means the program in the pod does not listen on that port.
 
 You can now test a port with `nc -zv`, read the TCP handshake in `tcpdump`, and tell the three results apart: an open port completes the handshake, a closed port answers with a reset at once, and a blocked port stays silent until the client times out.
 

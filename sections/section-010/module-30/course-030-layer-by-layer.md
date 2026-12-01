@@ -105,7 +105,7 @@ Write down each check and its result. When you hand a problem to another team, a
 > On Fedora and RHEL, every command on this page works the same. Names also go through `/etc/hosts` first and DNS second, as set in `/etc/nsswitch.conf`.
 
 > [!TIP]
-> **Why this matters for cloud native:** the same order works in Kubernetes. Is the pod running and does it have an IP address? Does the service name resolve (`getent hosts` or `nslookup` in a debug pod)? Does the port accept connections, or does a NetworkPolicy drop them? Only then look at the logs of the application.
+> **Why this matters for Cloud Native:** the same order works in Kubernetes. Is the pod running and does it have an IP address? Does the service name resolve (`getent hosts` or `nslookup` in a debug pod)? Does the port accept connections, or does a NetworkPolicy drop them? Only then look at the logs of the application.
 
 You can now check a network problem in a fixed order: link, address, route, name, port and application. Each failed check names the layer of the fault, and testing by address before testing by name separates name faults from path faults.
 
