@@ -63,7 +63,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: http
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Read an HTTP exchange with curl and report its status code, its redirect location and its
       content type.
@@ -108,7 +108,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: load-balancing
-    task_kind: configure
+    task_kind: build
     learning_goals:
     - Configure nginx as a reverse proxy that spreads requests over two web servers on other VMs
       and passes the client address in X-Forwarded-For.
@@ -156,7 +156,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 20m
     topic: troubleshooting
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Find and fix a wrong route, a wrong name entry and a firewall rule that drops a port, checking
       the layers from the bottom up.
