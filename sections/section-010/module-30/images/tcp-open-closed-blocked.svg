@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Open, closed and blocked TCP ports</title>
+  <desc id="desc">Three cases between a client and a server. Open port: the client sends SYN, the server answers SYN-ACK, the client sends ACK and the connection is open. Closed port: the client sends SYN and the server answers RST at once, so the client reports connection refused. Blocked port: the client sends SYN three times and gets no answer, so the client reports a timeout.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+  <style>
+    .client { fill: #e8f0fe; stroke: #3b6fc4; stroke-width: 1.5; }
+    .proxy { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .web { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .bad { fill: #fde2e2; stroke: #c53030; stroke-width: 1.5; }
+    .net { fill: none; stroke: #7b8494; stroke-width: 1.2; stroke-dasharray: 6 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .head { font-weight: 700; font-size: 15px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .line { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    .dash { stroke: #c53030; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+  </style>
+  <text class="head" x="140" y="30" text-anchor="middle">open port</text>
+  <text class="head" x="430" y="30" text-anchor="middle">closed port</text>
+  <text class="head" x="720" y="30" text-anchor="middle">blocked port</text>
+  <text class="label" x="45" y="56">client</text><text class="label" x="200" y="56">server</text>
+  <text class="label" x="335" y="56">client</text><text class="label" x="490" y="56">server</text>
+  <text class="label" x="625" y="56">client</text><text class="label" x="780" y="56">server</text>
+  <path d="M65,65 L65,260 M220,65 L220,260 M355,65 L355,260 M510,65 L510,260 M645,65 L645,260 M800,65 L800,260" stroke="#cbd2d9" stroke-width="2"/>
+  <path class="line" d="M65,90 L216,110"/><text class="code" x="140" y="90" text-anchor="middle">[S]</text>
+  <path class="line" d="M220,140 L69,160"/><text class="code" x="140" y="140" text-anchor="middle">[S.]</text>
+  <path class="line" d="M65,190 L216,210"/><text class="code" x="140" y="190" text-anchor="middle">[.]</text>
+  <path class="line" d="M355,90 L506,110"/><text class="code" x="430" y="90" text-anchor="middle">[S]</text>
+  <path class="dash" d="M510,140 L359,160"/><text class="code" x="430" y="140" text-anchor="middle">[R.]</text>
+  <path class="line" d="M645,90 L745,103"/><text class="code" x="690" y="88" text-anchor="middle">[S]</text>
+  <path class="line" d="M645,150 L745,163"/><text class="code" x="690" y="148" text-anchor="middle">[S]</text>
+  <path class="line" d="M645,210 L745,223"/><text class="code" x="690" y="208" text-anchor="middle">[S]</text>
+  <text class="label" x="760" y="160">dropped</text>
+  <rect class="web" x="40" y="275" width="200" height="34" rx="6"/><text x="140" y="297" text-anchor="middle">connection open</text>
+  <rect class="bad" x="330" y="275" width="200" height="34" rx="6"/><text class="code" x="430" y="297" text-anchor="middle">Connection refused</text>
+  <rect class="bad" x="620" y="275" width="200" height="34" rx="6"/><text class="code" x="720" y="297" text-anchor="middle">Connection timed out</text>
+</svg>

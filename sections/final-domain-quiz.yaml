@@ -1,0 +1,453 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats159-final
+course_id: ATS159
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats159-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the line prefixes of curl -v.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: In the output of `curl -v`, what does a line that starts with `>` show?
+  options:
+  - id: a
+    text: A note from curl itself.
+    explanation: Notes from curl start with `*`.
+  - id: b
+    text: 'Data that curl sent to the server: the request.'
+    explanation: Correct.
+  - id: c
+    text: Data that the server sent back.
+    explanation: Response lines start with `<`.
+  - id: d
+    text: An error from the kernel.
+    explanation: Kernel errors are not marked with `>`.
+  correct_option: b
+  explanation: '`>` marks the request, `<` the response and `*` notes from curl.'
+- id: ats159-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the parts of a request line.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: What does the request line `GET /status HTTP/1.1` hold?
+  options:
+  - id: a
+    text: The method, the path and the HTTP version.
+    explanation: Correct.
+  - id: b
+    text: The status code, the reason phrase and the version.
+    explanation: That describes a status line.
+  - id: c
+    text: The host, the port and the user agent.
+    explanation: Those come in headers.
+  - id: d
+    text: The method and the body.
+    explanation: A GET request has no body.
+  correct_option: a
+  explanation: A request line is method, path, version.
+- id: ats159-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the Host header.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: Why does an HTTP/1.1 request carry a `Host` header?
+  options:
+  - id: a
+    text: It tells the server which client program sent the request.
+    explanation: That is `User-Agent`.
+  - id: b
+    text: It lists the content types the client accepts.
+    explanation: That is `Accept`.
+  - id: c
+    text: One server can host many websites on one address, and `Host` says which one the client means.
+    explanation: Correct.
+  - id: d
+    text: It holds the address of the client for logging.
+    explanation: The client address comes from the TCP connection.
+  correct_option: c
+  explanation: '`Host` picks one site out of many on the same address.'
+- id: ats159-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Spot a failure below HTTP.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: '`curl -v` prints only `*` lines and ends with `curl: (7) ... Couldn''t connect to server`. What do you know?'
+  options:
+  - id: a
+    text: The server returned an error status code.
+    explanation: A status code would show as a `<` line.
+  - id: b
+    text: The page is empty.
+    explanation: An empty page still has a status line.
+  - id: c
+    text: The request used the wrong method.
+    explanation: A wrong method gives `405`, which is a response.
+  - id: d
+    text: The TCP connection failed, so no HTTP was sent at all.
+    explanation: Correct. The problem is below HTTP.
+  correct_option: d
+  explanation: No `>` or `<` lines means the connection failed before HTTP.
+- id: ats159-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Classify status codes.
+  source_readings:
+  - sections/section-010/module-10/course-020-status-codes-and-headers.md
+  prompt: A server answers `404 Not Found`. Which class does the code belong to, and what does it mean?
+  options:
+  - id: a
+    text: '4xx: the request was wrong; here, nothing exists at that path.'
+    explanation: Correct.
+  - id: b
+    text: '5xx: the server program crashed.'
+    explanation: 5xx codes are server errors; 404 is a client error.
+  - id: c
+    text: '3xx: the page moved.'
+    explanation: Moves are 301 and 302.
+  - id: d
+    text: '2xx: the request worked but the page is empty.'
+    explanation: 2xx means success.
+  correct_option: a
+  explanation: 4xx codes say the request was wrong.
+- id: ats159-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Follow a redirect.
+  source_readings:
+  - sections/section-010/module-10/course-020-status-codes-and-headers.md
+  prompt: A server answers `301 Moved Permanently`. Which header holds the new address, and which curl option follows it?
+  options:
+  - id: a
+    text: '`Host`, followed with `curl -v`.'
+    explanation: '`Host` is a request header.'
+  - id: b
+    text: '`Location`, followed with `curl -L`.'
+    explanation: Correct.
+  - id: c
+    text: '`Content-Type`, followed with `curl -I`.'
+    explanation: '`Content-Type` names the type of the body.'
+  - id: d
+    text: '`Server`, followed with `curl -i`.'
+    explanation: '`Server` names the server software.'
+  correct_option: b
+  explanation: Redirects carry `Location`; `curl -L` follows it.
+- id: ats159-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell curl -I and curl -i apart.
+  source_readings:
+  - sections/section-010/module-10/course-020-status-codes-and-headers.md
+  prompt: What is the difference between `curl -I` and `curl -i`?
+  options:
+  - id: a
+    text: '`-I` shows the request, `-i` shows the response.'
+    explanation: Both show response headers.
+  - id: b
+    text: There is no difference.
+    explanation: They send different methods.
+  - id: c
+    text: '`-I` sends a `HEAD` request and shows only headers; `-i` sends `GET` and shows the headers before the body.'
+    explanation: Correct.
+  - id: d
+    text: '`-I` uses HTTPS, `-i` uses HTTP.'
+    explanation: Neither option picks the protocol.
+  correct_option: c
+  explanation: '`-I` is HEAD; `-i` is GET with headers shown.'
+- id: ats159-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe a reverse proxy.
+  source_readings:
+  - sections/section-010/module-20/course-010-reverse-proxies.md
+  prompt: A client sends a request to nginx, and nginx passes it to a web server on another host. What is nginx here?
+  options:
+  - id: a
+    text: A DNS server.
+    explanation: DNS turns names into addresses.
+  - id: b
+    text: A router.
+    explanation: A router passes packets, not HTTP requests.
+  - id: c
+    text: A forward proxy for the web server.
+    explanation: A forward proxy works for clients.
+  - id: d
+    text: A reverse proxy.
+    explanation: Correct. It receives requests and passes them to backends.
+  correct_option: d
+  explanation: A reverse proxy sits in front of servers.
+- id: ats159-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pass the client address to a backend.
+  source_readings:
+  - sections/section-010/module-20/course-010-reverse-proxies.md
+  prompt: Which nginx directive passes the client address to the backend?
+  options:
+  - id: a
+    text: '`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`'
+    explanation: Correct.
+  - id: b
+    text: '`listen 80;`'
+    explanation: '`listen` sets the port of nginx.'
+  - id: c
+    text: '`proxy_pass http://backends;`'
+    explanation: This sends the request on but does not add the client address.
+  - id: d
+    text: '`zone backends 64k;`'
+    explanation: '`zone` shares upstream state between workers.'
+  correct_option: a
+  explanation: X-Forwarded-For carries the client address through the proxy.
+- id: ats159-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Test nginx configuration safely.
+  source_readings:
+  - sections/section-010/module-20/course-010-reverse-proxies.md
+  prompt: What do you run before you reload nginx after a change?
+  options:
+  - id: a
+    text: '`sudo nginx -v`'
+    explanation: '`-v` prints the version.'
+  - id: b
+    text: '`sudo nginx -t`'
+    explanation: Correct. It tests the configuration.
+  - id: c
+    text: '`curl -I http://127.0.0.1/`'
+    explanation: This tests the running server, not the new file.
+  - id: d
+    text: '`sudo systemctl stop nginx`'
+    explanation: Stopping nginx is not needed.
+  correct_option: b
+  explanation: Always run `nginx -t` first.
+- id: ats159-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain round robin.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: An nginx `upstream` lists two servers with no options. How does nginx spread the requests?
+  options:
+  - id: a
+    text: All to the first server until it fails.
+    explanation: That is a backup setup.
+  - id: b
+    text: By the address of the client.
+    explanation: That needs `ip_hash`.
+  - id: c
+    text: 'In turn, one after the other: round robin.'
+    explanation: Correct.
+  - id: d
+    text: To the server with the fastest disk.
+    explanation: nginx does not look at disks.
+  correct_option: c
+  explanation: Round robin is the default.
+- id: ats159-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a weight option.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: An `upstream` has `server 10.20.1.11:8080 weight=3;` and `server 10.20.2.12:8080;`. Out of eight requests, about how many go to the first server?
+  options:
+  - id: a
+    text: Two.
+    explanation: The weight gives the first server more, not fewer.
+  - id: b
+    text: Four.
+    explanation: Four would be equal turns.
+  - id: c
+    text: Eight.
+    explanation: The second server still gets its turns.
+  - id: d
+    text: Six.
+    explanation: Correct. Three of every four requests.
+  correct_option: d
+  explanation: weight=3 sends three requests for every one to the other server.
+- id: ats159-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a 502 from a proxy.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: A proxy answers `502 Bad Gateway`. What does that tell you?
+  options:
+  - id: a
+    text: Nothing listens on the port of the proxy.
+    explanation: Then curl would report `Connection refused`.
+  - id: b
+    text: The proxy works, but it got no valid answer from any backend.
+    explanation: Correct. Look behind the proxy.
+  - id: c
+    text: The client sent a wrong path.
+    explanation: A wrong path gives 404.
+  - id: d
+    text: DNS failed on the client.
+    explanation: Then curl would not reach the proxy.
+  correct_option: b
+  explanation: 502 points behind the proxy.
+- id: ats159-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare layer 4 and layer 7.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: What can a layer 7 load balancer do that a layer 4 load balancer cannot?
+  options:
+  - id: a
+    text: Choose a backend by the HTTP path or headers of a request.
+    explanation: Correct. Layer 4 sees only addresses and ports.
+  - id: b
+    text: Send TCP connections to several servers.
+    explanation: Both can do that.
+  - id: c
+    text: Work without any backend.
+    explanation: Neither can.
+  - id: d
+    text: Use IP addresses.
+    explanation: Both use IP addresses.
+  correct_option: a
+  explanation: Layer 7 reads HTTP; layer 4 sees connections.
+- id: ats159-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read Network is unreachable.
+  source_readings:
+  - sections/section-010/module-30/course-010-ping-and-traceroute.md
+  prompt: '`ping` prints `ping: connect: Network is unreachable`. Where is the fault?'
+  options:
+  - id: a
+    text: On the remote host, which is down.
+    explanation: A down host gives no reply or a host unreachable message.
+  - id: b
+    text: In a firewall that drops ICMP.
+    explanation: A drop gives no reply.
+  - id: c
+    text: 'On your own host: no route matches the destination.'
+    explanation: Correct. Check `ip route`.
+  - id: d
+    text: In `/etc/hosts`.
+    explanation: '`ping` to an address does not use `/etc/hosts`.'
+  correct_option: c
+  explanation: Network is unreachable means no route.
+- id: ats159-final-q16
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List the routers on a path.
+  source_readings:
+  - sections/section-010/module-30/course-010-ping-and-traceroute.md
+  prompt: Which command lists the routers between your host and a destination, without root?
+  options:
+  - id: a
+    text: '`ip route get`'
+    explanation: It shows only the first hop.
+  - id: b
+    text: '`tracepath`'
+    explanation: Correct.
+  - id: c
+    text: '`getent hosts`'
+    explanation: '`getent` looks up names.'
+  - id: d
+    text: '`nc -zv`'
+    explanation: '`nc` tests a port.'
+  correct_option: b
+  explanation: '`tracepath` lists the hops and needs no root.'
+- id: ats159-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell refused from timed out.
+  source_readings:
+  - sections/section-010/module-30/course-020-tcpdump-first-look.md
+  prompt: A connection to port 80 fails with `Connection timed out`, not `Connection refused`. What is the most likely difference?
+  options:
+  - id: a
+    text: Timed out means nothing listens; refused means a firewall.
+    explanation: It is the other way round.
+  - id: b
+    text: Both mean the same thing.
+    explanation: They point to different faults.
+  - id: c
+    text: Timed out means the name lookup failed.
+    explanation: A failed lookup gives a resolve error.
+  - id: d
+    text: Timed out means something drops the packets; refused means the host answered that nothing listens.
+    explanation: Correct.
+  correct_option: d
+  explanation: Refused is a reset; timed out is silence.
+- id: ats159-final-q18
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a reset in tcpdump.
+  source_readings:
+  - sections/section-010/module-30/course-020-tcpdump-first-look.md
+  prompt: '`tcpdump` shows `Flags [S]` from the client, then `Flags [R.]` from the server. What happened?'
+  options:
+  - id: a
+    text: The server refused the connection because no program listens on the port.
+    explanation: Correct.
+  - id: b
+    text: The connection opened.
+    explanation: An open connection needs `[S.]` and `[.]`.
+  - id: c
+    text: A firewall dropped the SYN.
+    explanation: A drop gives no answer at all.
+  - id: d
+    text: The server sent data.
+    explanation: Data has `[P.]`.
+  correct_option: a
+  explanation: A reset answers a SYN to a closed port.
+- id: ats159-final-q19
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check a name the way programs do.
+  source_readings:
+  - sections/section-010/module-30/course-030-layer-by-layer.md
+  prompt: You suspect a wrong entry in `/etc/hosts`. Which command shows the address programs really get?
+  options:
+  - id: a
+    text: '`dig name`'
+    explanation: '`dig` skips `/etc/hosts`.'
+  - id: b
+    text: '`ip route get name`'
+    explanation: '`ip route get` needs an address.'
+  - id: c
+    text: '`getent hosts name`'
+    explanation: Correct.
+  - id: d
+    text: '`tcpdump -n`'
+    explanation: '`tcpdump` shows packets, not lookups.'
+  correct_option: c
+  explanation: '`getent hosts` follows the same lookup order as programs.'
+- id: ats159-final-q20
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Work through layers.
+  source_readings:
+  - sections/section-010/module-30/course-030-layer-by-layer.md
+  prompt: A page fails by name. `ping` to its address works, and `curl` by address returns the page. Which layer is left to check?
+  options:
+  - id: a
+    text: The link.
+    explanation: '`ping` works, so the link is up.'
+  - id: b
+    text: The route.
+    explanation: '`ping` works, so the route works.'
+  - id: c
+    text: The port.
+    explanation: '`curl` by address works, so the port is open.'
+  - id: d
+    text: The name lookup.
+    explanation: Correct. Check it with `getent hosts`.
+  correct_option: d
+  explanation: When everything works by address, the name is the fault.

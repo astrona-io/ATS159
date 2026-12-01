@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">The path from scout to beacon</title>
+  <desc id="desc">scout has the address 10.30.1.10 on lab0, in the network 10.30.1.0/24. The router gw has 10.30.1.1 in that network and 10.30.2.1 in the network 10.30.2.0/24. beacon has the address 10.30.2.20 and runs a web server on port 80. Packets from scout to beacon pass one router, so ttl drops by one.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+  <style>
+    .client { fill: #e8f0fe; stroke: #3b6fc4; stroke-width: 1.5; }
+    .proxy { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .web { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .bad { fill: #fde2e2; stroke: #c53030; stroke-width: 1.5; }
+    .net { fill: none; stroke: #7b8494; stroke-width: 1.2; stroke-dasharray: 6 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .head { font-weight: 700; font-size: 15px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .line { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    .dash { stroke: #c53030; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+  </style>
+  <rect class="net" x="20" y="20" width="400" height="160" rx="10"/>
+  <text class="code" x="220" y="44" text-anchor="middle">10.30.1.0/24</text>
+  <rect class="net" x="440" y="20" width="400" height="160" rx="10"/>
+  <text class="code" x="640" y="44" text-anchor="middle">10.30.2.0/24</text>
+  <rect class="client" x="40" y="65" width="200" height="90" rx="8"/>
+  <text class="head" x="140" y="95" text-anchor="middle">scout</text>
+  <text class="code" x="140" y="122" text-anchor="middle">lab0 10.30.1.10</text>
+  <rect class="proxy" x="330" y="65" width="200" height="90" rx="8"/>
+  <text class="head" x="430" y="95" text-anchor="middle">router gw</text>
+  <text class="code" x="430" y="122" text-anchor="middle">10.30.1.1 | 10.30.2.1</text>
+  <rect class="web" x="620" y="65" width="200" height="90" rx="8"/>
+  <text class="head" x="720" y="95" text-anchor="middle">beacon</text>
+  <text class="code" x="720" y="122" text-anchor="middle">10.30.2.20:80</text>
+  <path class="line" d="M240,110 L326,110"/>
+  <path class="line" d="M530,110 L616,110"/>
+  <text class="label" x="20" y="212">hop 1 is 10.30.1.1, hop 2 is 10.30.2.20. The reply arrives with ttl=63: one router on the path.</text>
+</svg>

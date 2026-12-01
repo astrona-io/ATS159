@@ -1,0 +1,91 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-159-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Two Ubuntu 24.04 VMs on the segment lab (10.30.1.0/24). beacon runs a
+  # web server, nginx 1.24.0, on its service address 10.30.2.20 and on
+  # 10.30.1.20. scout, the grading VM and the learner's VM, reaches beacon over
+  # SSH. The setup plants three faults; none of them touches port 22. The
+  # image reference is repeated per VM; change both together when the course
+  # moves to another base image.
+  type: qemu
+  networks:
+  - name: lab
+    cidr: 10.30.1.0/24
+  qemu:
+  - name: beacon
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.30.1.20
+    bootstrap:
+      init:
+      - name: seed-beacon
+        type: file
+        source: vm/install-beacon.sh
+  - name: scout
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.30.1.10
+    sshAccess:
+    - beacon
+    bootstrap:
+      init:
+      - name: seed-scout
+        type: file
+        source: vm/install-scout.sh
+    validation:
+      scripts:
+      - name: route-fixed
+        description: "scout reaches 10.30.2.20 through beacon at 10.30.1.20"
+        type: file
+        source: vm/validate-route-fixed.sh
+        points: 1
+      - name: name-fixed
+        description: "beacon.orbit.lab resolves to 10.30.2.20 on scout"
+        type: file
+        source: vm/validate-name-fixed.sh
+        points: 1
+      - name: firewall-fixed
+        description: "The web server on beacon accepts connections on port 80 from scout"
+        type: file
+        source: vm/validate-firewall-fixed.sh
+        points: 1
+      - name: end-to-end
+        description: "http://beacon.orbit.lab/ on scout returns the page of beacon"
+        type: file
+        source: vm/validate-end-to-end.sh
+        points: 1
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">nginx spreads requests over an upstream group</title>
+  <desc id="desc">Requests reach nginx on port 80. proxy_pass sends them to the upstream group named backends, which holds web1 on 10.20.1.11 port 8080 and web2 on 10.20.1.12 port 8080. Round robin sends request 1 to web1, request 2 to web2, request 3 to web1 and so on. When every server is down, nginx answers 502 Bad Gateway.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+  <style>
+    .client { fill: #e8f0fe; stroke: #3b6fc4; stroke-width: 1.5; }
+    .proxy { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .web { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .group { fill: none; stroke: #7b8494; stroke-width: 1.2; stroke-dasharray: 6 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .head { font-weight: 700; font-size: 15px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .line { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  </style>
+  <rect class="client" x="20" y="95" width="160" height="90" rx="8"/>
+  <text class="head" x="100" y="130" text-anchor="middle">client</text>
+  <text class="code" x="100" y="158" text-anchor="middle">curl</text>
+  <rect class="proxy" x="290" y="95" width="210" height="90" rx="8"/>
+  <text class="head" x="395" y="128" text-anchor="middle">nginx :80</text>
+  <text class="code" x="395" y="158" text-anchor="middle">proxy_pass</text>
+  <rect class="group" x="590" y="20" width="250" height="230" rx="10"/>
+  <text class="code" x="715" y="44" text-anchor="middle">upstream backends</text>
+  <rect class="web" x="615" y="60" width="200" height="70" rx="8"/>
+  <text class="head" x="715" y="88" text-anchor="middle">web1</text>
+  <text class="code" x="715" y="113" text-anchor="middle">10.20.1.11:8080</text>
+  <rect class="web" x="615" y="160" width="200" height="70" rx="8"/>
+  <text class="head" x="715" y="188" text-anchor="middle">web2</text>
+  <text class="code" x="715" y="213" text-anchor="middle">10.20.1.12:8080</text>
+  <path class="line" d="M180,140 L286,140"/>
+  <path class="line" d="M500,125 L611,95"/>
+  <path class="line" d="M500,155 L611,195"/>
+  <text class="label" x="555" y="92" text-anchor="middle">1, 3</text>
+  <text class="label" x="555" y="200" text-anchor="middle">2, 4</text>
+  <text class="label" x="20" y="275">Round robin: each request goes to the next server. No server answers: nginx sends 502 Bad Gateway.</text>
+</svg>

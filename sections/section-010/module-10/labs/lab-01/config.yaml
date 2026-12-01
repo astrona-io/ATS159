@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-159-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with curl and nginx 1.24.0. The image reference
+  # below is the only place to change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: status-code
+    description: "exchange.txt in the workspace has a status= line with the status code of /dispatch"
+    type: file
+    source: vm/validate-status-code.sh
+    points: 1
+  - name: redirect-location
+    description: "exchange.txt in the workspace has a location= line with the Location header of /old"
+    type: file
+    source: vm/validate-redirect-location.sh
+    points: 1
+  - name: content-type
+    description: "exchange.txt in the workspace has a content-type= line with the Content-Type of /manifest"
+    type: file
+    source: vm/validate-content-type.sh
+    points: 1
+  - name: custom-header
+    description: "exchange.txt in the workspace has a relay-id= line with the value of the X-Relay-Id header"
+    type: file
+    source: vm/validate-custom-header.sh
+    points: 1
