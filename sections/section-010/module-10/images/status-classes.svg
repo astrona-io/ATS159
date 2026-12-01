@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 210" width="860" height="210" role="img" aria-labelledby="title desc">
+  <title id="title">The classes of HTTP status codes</title>
+  <desc id="desc">The first digit of a status code gives its class. 2xx means success, for example 200 OK. 3xx means redirection, for example 301 Moved Permanently. 4xx means a client error, for example 404 Not Found. 5xx means a server error, for example 502 Bad Gateway.</desc>
+  <style>
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .client { fill: #fdecea; stroke: #c05621; stroke-width: 1.5; }
+    .bad { fill: #fde2e2; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .big { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 24px; font-weight: 700; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <rect class="ok" x="20" y="30" width="190" height="130" rx="8"/>
+  <text class="big" x="115" y="70" text-anchor="middle">2xx</text>
+  <text x="115" y="100" text-anchor="middle">success</text>
+  <text class="code" x="115" y="135" text-anchor="middle">200 OK</text>
+  <rect class="ask" x="230" y="30" width="190" height="130" rx="8"/>
+  <text class="big" x="325" y="70" text-anchor="middle">3xx</text>
+  <text x="325" y="100" text-anchor="middle">redirection</text>
+  <text class="code" x="325" y="135" text-anchor="middle">301 + Location</text>
+  <rect class="client" x="440" y="30" width="190" height="130" rx="8"/>
+  <text class="big" x="535" y="70" text-anchor="middle">4xx</text>
+  <text x="535" y="100" text-anchor="middle">client error</text>
+  <text class="code" x="535" y="135" text-anchor="middle">404 Not Found</text>
+  <rect class="bad" x="650" y="30" width="190" height="130" rx="8"/>
+  <text class="big" x="745" y="70" text-anchor="middle">5xx</text>
+  <text x="745" y="100" text-anchor="middle">server error</text>
+  <text class="code" x="745" y="135" text-anchor="middle">502 Bad Gateway</text>
+  <text class="label" x="20" y="192">Fix the request for a 4xx code. Look at the server, or the server behind a proxy, for a 5xx code.</text>
+</svg>

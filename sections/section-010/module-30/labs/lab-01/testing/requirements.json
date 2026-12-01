@@ -1,0 +1,11 @@
+{
+  "lab": "ats-159-lab-010-03-01",
+  "runtime": "qemu",
+  "workspace": "/home/student/fix-159-010-03-01",
+  "vms": [
+    "beacon",
+    "scout"
+  ],
+  "grader": "scout",
+  "behavior": []
+}

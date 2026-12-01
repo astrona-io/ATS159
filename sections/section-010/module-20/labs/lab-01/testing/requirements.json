@@ -1,0 +1,12 @@
+{
+  "lab": "ats-159-lab-010-02-01",
+  "runtime": "qemu",
+  "workspace": "/home/student/proxy-159-010-02-01",
+  "vms": [
+    "web1",
+    "web2",
+    "relay"
+  ],
+  "grader": "relay",
+  "behavior": []
+}

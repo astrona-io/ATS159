@@ -1,0 +1,204 @@
+# Course manifest for ATS159 - Networking Fundamentals: HTTP, Load Balancing And Troubleshooting (ATP029).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to RFCs (rfc-editor.org) and manual pages
+# (manpages.ubuntu.com).
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS159
+  title: 'Networking Fundamentals: HTTP, Load Balancing And Troubleshooting'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for HTTP, Load Balancing And Troubleshooting,
+    the sixth domain of Networking Fundamentals: how an HTTP request and response look in curl,
+    how nginx works as a reverse proxy and load balancer in front of two web servers, and how
+    to find a broken connection one layer at a time.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: HTTP, Load Balancing And Troubleshooting
+  description: HTTP exchanges read with curl, nginx as a reverse proxy and load balancer, and
+    troubleshooting a path with ping, traceroute, tcpdump and getent.
+  status: alpha
+  content:
+  - type: reading
+    title: HTTP, Load Balancing And Troubleshooting
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: HTTP Basics
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Requests And Responses
+    path: sections/section-010/module-10/course-010-requests-and-responses.md
+  - type: reading
+    title: Status Codes And Headers
+    path: sections/section-010/module-10/course-020-status-codes-and-headers.md
+  - type: reading
+    title: Read Status Codes And Headers With curl — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Read Status Codes And Headers With curl
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: http
+    task_kind: investigate
+    learning_goals:
+    - Read an HTTP exchange with curl and report its status code, its redirect location and its
+      content type.
+    tags:
+    - networking
+    - http
+    - curl
+    - status-codes
+    resources:
+    - name: curl(1)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man1/curl.1.html
+    - name: 'RFC 9110: HTTP Semantics'
+      url: https://www.rfc-editor.org/rfc/rfc9110
+    - name: 'RFC 9112: HTTP/1.1'
+      url: https://www.rfc-editor.org/rfc/rfc9112
+  - type: reading
+    title: Read Status Codes And Headers With curl — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: HTTP Basics'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Proxies And Load Balancers
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Reverse Proxies
+    path: sections/section-010/module-20/course-010-reverse-proxies.md
+  - type: reading
+    title: Load Balancing
+    path: sections/section-010/module-20/course-020-load-balancing.md
+  - type: reading
+    title: Put A Load Balancer In Front Of Two Web Servers — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Put A Load Balancer In Front Of Two Web Servers
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: load-balancing
+    task_kind: configure
+    learning_goals:
+    - Configure nginx as a reverse proxy that spreads requests over two web servers on other VMs
+      and passes the client address in X-Forwarded-For.
+    tags:
+    - networking
+    - nginx
+    - reverse-proxy
+    - load-balancing
+    resources:
+    - name: nginx(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/nginx.8.html
+    - name: curl(1)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man1/curl.1.html
+    - name: 'RFC 9110: HTTP Semantics'
+      url: https://www.rfc-editor.org/rfc/rfc9110
+  - type: reading
+    title: Put A Load Balancer In Front Of Two Web Servers — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Proxies And Load Balancers'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Troubleshooting Toolkit
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Test The Path With ping And traceroute
+    path: sections/section-010/module-30/course-010-ping-and-traceroute.md
+  - type: reading
+    title: Look Inside A Connection With tcpdump
+    path: sections/section-010/module-30/course-020-tcpdump-first-look.md
+  - type: reading
+    title: Find A Fault Layer By Layer
+    path: sections/section-010/module-30/course-030-layer-by-layer.md
+  - type: reading
+    title: Find Three Faults Between Two Hosts — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Find Three Faults Between Two Hosts
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: troubleshooting
+    task_kind: troubleshoot
+    learning_goals:
+    - Find and fix a wrong route, a wrong name entry and a firewall rule that drops a port, checking
+      the layers from the bottom up.
+    tags:
+    - networking
+    - troubleshooting
+    - ip-route
+    - nftables
+    resources:
+    - name: ip-route(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ip-route.8.html
+    - name: ping(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ping.8.html
+    - name: traceroute(1)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man1/traceroute.1.html
+    - name: tracepath(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/tracepath.8.html
+    - name: tcpdump(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/tcpdump.8.html
+    - name: nft(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/nft.8.html
+    - name: hosts(5)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man5/hosts.5.html
+    - name: nc(1)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man1/nc.1.html
+    - name: 'RFC 792: Internet Control Message Protocol'
+      url: https://www.rfc-editor.org/rfc/rfc792
+    - name: 'RFC 9293: Transmission Control Protocol'
+      url: https://www.rfc-editor.org/rfc/rfc9293
+  - type: reading
+    title: Find Three Faults Between Two Hosts — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Troubleshooting Toolkit'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 20
+    pass_score: 70

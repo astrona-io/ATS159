@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats159-010-03
+course_id: ATS159
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Troubleshooting Toolkit
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats159-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the ttl of a ping reply.
+  source_readings:
+  - sections/section-010/module-30/course-010-ping-and-traceroute.md
+  prompt: A Linux host answers `ping` with `ttl=63`. Linux starts the ttl at 64. What does `63` tell you?
+  options:
+  - id: a
+    text: The reply passed one router on its way back.
+    explanation: Correct. Each router lowers the ttl by one.
+  - id: b
+    text: The round trip took 63 milliseconds.
+    explanation: The round-trip time is the `time` field.
+  - id: c
+    text: 63 packets were lost.
+    explanation: Lost packets show in the statistics line.
+  - id: d
+    text: The host has 63 open ports.
+    explanation: The ttl says nothing about ports.
+  correct_option: a
+  explanation: The ttl drops by one at every router, so 63 means one router.
+- id: ats159-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the route the kernel uses.
+  source_readings:
+  - sections/section-010/module-30/course-010-ping-and-traceroute.md
+  prompt: Which command shows the route, next hop and source address the kernel uses for one destination?
+  options:
+  - id: a
+    text: '`ip -br address`'
+    explanation: This lists addresses, not the route to a destination.
+  - id: b
+    text: '`getent hosts 10.30.2.20`'
+    explanation: '`getent` looks up names.'
+  - id: c
+    text: '`ip route get 10.30.2.20`'
+    explanation: Correct. It prints the route the kernel picks for that address.
+  - id: d
+    text: '`ss -tln`'
+    explanation: '`ss` lists sockets.'
+  correct_option: c
+  explanation: '`ip route get` asks the kernel which route it would use.'
+- id: ats159-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell two ping errors apart.
+  source_readings:
+  - sections/section-010/module-30/course-010-ping-and-traceroute.md
+  prompt: '`ping` prints `From 10.30.1.10 icmp_seq=1 Destination Host Unreachable`, where `10.30.1.10` is your own address. What is the most likely cause?'
+  options:
+  - id: a
+    text: No route matches the destination.
+    explanation: That gives `Network is unreachable` before any packet leaves.
+  - id: b
+    text: 'The next hop in the route does not answer ARP: a wrong or dead router address.'
+    explanation: Correct. `ip neigh` shows that next hop as `FAILED`.
+  - id: c
+    text: A firewall on the destination drops TCP port 80.
+    explanation: '`ping` uses ICMP, not TCP port 80.'
+  - id: d
+    text: The name in `/etc/hosts` is wrong.
+    explanation: '`ping` to an address does not use `/etc/hosts`.'
+  correct_option: b
+  explanation: Destination Host Unreachable from your own host means the next hop never answered.
+- id: ats159-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a TCP handshake in tcpdump.
+  source_readings:
+  - sections/section-010/module-30/course-020-tcpdump-first-look.md
+  prompt: In `tcpdump` output, which flags show the three packets of a TCP handshake, in order?
+  options:
+  - id: a
+    text: '`[S]`, `[S.]`, `[.]`'
+    explanation: Correct. SYN, SYN-ACK, ACK.
+  - id: b
+    text: '`[P.]`, `[F.]`, `[R.]`'
+    explanation: These are data, close and reset.
+  - id: c
+    text: '`[R.]`, `[S]`, `[.]`'
+    explanation: A reset ends a connection; it is not part of the handshake.
+  - id: d
+    text: '`[F.]`, `[F.]`, `[.]`'
+    explanation: FIN packets close a connection.
+  correct_option: a
+  explanation: A handshake is SYN, SYN-ACK, ACK.
+- id: ats159-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain Connection refused.
+  source_readings:
+  - sections/section-010/module-30/course-020-tcpdump-first-look.md
+  prompt: '`nc -zv 10.30.2.20 8080` prints `Connection refused` at once. What happened on the wire?'
+  options:
+  - id: a
+    text: The SYN got no answer, so `nc` gave up.
+    explanation: No answer gives a timeout, not a refusal.
+  - id: b
+    text: The server answered the SYN with a reset (RST), because no program listens on that port.
+    explanation: Correct. The host is up and the port is closed.
+  - id: c
+    text: The route to the host is missing.
+    explanation: A missing route gives `Network is unreachable`.
+  - id: d
+    text: The name did not resolve.
+    explanation: '`nc` got an address, so no name was looked up.'
+  correct_option: b
+  explanation: 'Refused means the host answered with a reset: nothing listens on the port.'
+- id: ats159-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise a firewall drop.
+  source_readings:
+  - sections/section-010/module-30/course-020-tcpdump-first-look.md
+  prompt: 'A host answers `ping`, but `curl http://10.30.2.20/` ends with `curl: (28) Connection timed out`. `tcpdump` shows the SYN sent again and again with no answer. What is the most likely cause?'
+  options:
+  - id: a
+    text: No program listens on port 80.
+    explanation: A closed port answers with a reset, so curl would report a refusal.
+  - id: b
+    text: The web server returns a 404 status code.
+    explanation: A 404 needs an open connection first.
+  - id: c
+    text: A firewall on the path or on the host drops packets to port 80.
+    explanation: Correct. Dropped packets get no answer, so the client times out.
+  - id: d
+    text: The host has no default route.
+    explanation: '`ping` works, so the path works.'
+  correct_option: c
+  explanation: A timeout on a host that answers ping points to a firewall that drops the port.
+- id: ats159-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check name lookups the way programs do.
+  source_readings:
+  - sections/section-010/module-30/course-030-layer-by-layer.md
+  prompt: Which command shows the address a program really gets for a name, including entries in `/etc/hosts`?
+  options:
+  - id: a
+    text: '`dig beacon.orbit.lab`'
+    explanation: '`dig` asks a DNS server directly and skips `/etc/hosts`.'
+  - id: b
+    text: '`getent hosts beacon.orbit.lab`'
+    explanation: Correct. It uses the same lookup order as programs.
+  - id: c
+    text: '`ip route get beacon.orbit.lab`'
+    explanation: '`ip route get` needs an address.'
+  - id: d
+    text: '`ping -n beacon.orbit.lab`'
+    explanation: '`-n` turns off reverse lookups of the replies; it is not a lookup tool.'
+  correct_option: b
+  explanation: '`getent hosts` follows `/etc/nsswitch.conf`, like programs do.'
+- id: ats159-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Order the troubleshooting checks.
+  source_readings:
+  - sections/section-010/module-30/course-030-layer-by-layer.md
+  prompt: A page does not load by name. In which order do you check the layers?
+  options:
+  - id: a
+    text: Application, port, name, route, address, link.
+    explanation: Starting at the top hides lower faults behind the same error.
+  - id: b
+    text: Name, link, application, route.
+    explanation: This order skips around and misses checks.
+  - id: c
+    text: Only the application logs; the network is rarely the cause.
+    explanation: Logs come last, after the path is known to work.
+  - id: d
+    text: Link, address, route, name, port, application.
+    explanation: Correct. Start at the bottom and move up while each check passes.
+  correct_option: d
+  explanation: 'Check from the bottom up: each passing layer rules out a cause.'

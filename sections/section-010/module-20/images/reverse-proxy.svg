@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">A reverse proxy in front of one web server</title>
+  <desc id="desc">curl sends a request to nginx on 127.0.0.1 port 80. nginx opens a second TCP connection to web1 on 10.20.1.11 port 8080, adds the X-Forwarded-For header, and sends the answer of web1 back to curl. The client never connects to web1.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+  <style>
+    .client { fill: #e8f0fe; stroke: #3b6fc4; stroke-width: 1.5; }
+    .proxy { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .web { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .group { fill: none; stroke: #7b8494; stroke-width: 1.2; stroke-dasharray: 6 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .head { font-weight: 700; font-size: 15px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .line { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  </style>
+  <rect class="client" x="20" y="60" width="180" height="100" rx="8"/>
+  <text class="head" x="110" y="95" text-anchor="middle">client</text>
+  <text class="code" x="110" y="125" text-anchor="middle">curl</text>
+  <rect class="proxy" x="330" y="60" width="200" height="100" rx="8"/>
+  <text class="head" x="430" y="95" text-anchor="middle">reverse proxy</text>
+  <text class="code" x="430" y="125" text-anchor="middle">nginx :80</text>
+  <rect class="web" x="660" y="60" width="180" height="100" rx="8"/>
+  <text class="head" x="750" y="95" text-anchor="middle">backend web1</text>
+  <text class="code" x="750" y="125" text-anchor="middle">10.20.1.11:8080</text>
+  <path class="line" d="M200,90 L326,90"/>
+  <path class="line" d="M330,130 L204,130"/>
+  <path class="line" d="M530,90 L656,90"/>
+  <path class="line" d="M660,130 L534,130"/>
+  <text class="label" x="265" y="40" text-anchor="middle">connection 1</text>
+  <text class="label" x="595" y="40" text-anchor="middle">connection 2</text>
+  <text class="code" x="595" y="190" text-anchor="middle">X-Forwarded-For: 127.0.0.1</text>
+  <text class="label" x="20" y="232">The client talks only to the proxy. The proxy opens its own connection to the backend.</text>
+</svg>

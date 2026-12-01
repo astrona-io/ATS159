@@ -1,0 +1,111 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-159-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Three Ubuntu 24.04 VMs. web1 and web2 run nginx 1.24.0 as web servers on
+  # port 8080. relay, the grading VM and the learner's VM, reaches web1 on the
+  # segment web1-link and web2 on the segment web2-link (astrona joins each
+  # segment to exactly two VMs). The image reference is repeated per VM; change
+  # all three together when the course moves to another base image.
+  type: qemu
+  networks:
+  - name: web1-link
+    cidr: 10.20.1.0/24
+  - name: web2-link
+    cidr: 10.20.2.0/24
+  qemu:
+  - name: web1
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: web1-link
+      ipv4: 10.20.1.11
+    bootstrap:
+      init:
+      - name: seed-web1
+        type: file
+        source: vm/install-web1.sh
+  - name: web2
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: web2-link
+      ipv4: 10.20.2.12
+    bootstrap:
+      init:
+      - name: seed-web2
+        type: file
+        source: vm/install-web2.sh
+  - name: relay
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: web1-link
+      ipv4: 10.20.1.10
+    - name: web2-link
+      ipv4: 10.20.2.10
+    sshAccess:
+    - web1
+    - web2
+    bootstrap:
+      init:
+      - name: seed-relay
+        type: file
+        source: vm/install-relay.sh
+    validation:
+      scripts:
+      - name: proxy-port
+        description: "nginx on relay answers on port 80 with a page from a backend web server"
+        type: file
+        source: vm/validate-proxy-port.sh
+        points: 1
+      - name: both-backends
+        description: "Requests to port 80 on relay reach both web1 and web2"
+        type: file
+        source: vm/validate-both-backends.sh
+        points: 1
+      - name: forwarded-for
+        description: "The proxy passes the client address in the X-Forwarded-For header"
+        type: file
+        source: vm/validate-forwarded-for.sh
+        points: 1
+      - name: enabled
+        description: "nginx on relay is running and enabled to start at boot"
+        type: file
+        source: vm/validate-enabled.sh
+        points: 1
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh

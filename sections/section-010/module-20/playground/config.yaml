@@ -1,0 +1,24 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-159-playground-010-02
+  docs:
+    guide: docs/overview.md
+# One Ubuntu 24.04 VM with the network tools. The image reference below is
+# the only place to change when the course moves to another base image.
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: bootstrap/setup.sh
+teardown:
+  keepCluster: false

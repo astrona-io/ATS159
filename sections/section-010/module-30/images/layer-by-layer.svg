@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Check the layers from the bottom up</title>
+  <desc id="desc">Six checks in order, from the bottom up. Link: ip -br link. Address: ip -br address. Route: ip route get and ping. Name: getent hosts. Port: nc -zv and tcpdump. Application: curl -v. When a check passes, move up to the next one. When it fails, the fault is in that layer.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+  <style>
+    .client { fill: #e8f0fe; stroke: #3b6fc4; stroke-width: 1.5; }
+    .proxy { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .web { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .bad { fill: #fde2e2; stroke: #c53030; stroke-width: 1.5; }
+    .net { fill: none; stroke: #7b8494; stroke-width: 1.2; stroke-dasharray: 6 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .head { font-weight: 700; font-size: 15px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .line { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    .dash { stroke: #c53030; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+  </style>
+  <rect class="web" x="60" y="20" width="520" height="48" rx="8"/><text class="head" x="80" y="50">application</text><text class="code" x="300" y="50">curl -v</text>
+  <rect class="web" x="60" y="80" width="520" height="48" rx="8"/><text class="head" x="80" y="110">port</text><text class="code" x="300" y="110">nc -zv, tcpdump</text>
+  <rect class="proxy" x="60" y="140" width="520" height="48" rx="8"/><text class="head" x="80" y="170">name</text><text class="code" x="300" y="170">getent hosts</text>
+  <rect class="proxy" x="60" y="200" width="520" height="48" rx="8"/><text class="head" x="80" y="230">route</text><text class="code" x="300" y="230">ip route get, ping</text>
+  <rect class="client" x="60" y="260" width="520" height="48" rx="8"/><text class="head" x="80" y="290">address</text><text class="code" x="300" y="290">ip -br address</text>
+  <rect class="client" x="60" y="320" width="520" height="48" rx="8"/><text class="head" x="80" y="350">link</text><text class="code" x="300" y="350">ip -br link</text>
+  <path class="line" d="M620,360 L620,30"/>
+  <text class="label" x="640" y="200">start at the bottom</text>
+  <text class="label" x="640" y="222">pass: move up</text>
+  <text class="label" x="640" y="244">fail: the fault is here</text>
+</svg>

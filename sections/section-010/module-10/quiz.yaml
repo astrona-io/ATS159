@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats159-010-01
+course_id: ATS159
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: HTTP Basics
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats159-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the marks in curl -v output.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: In the output of `curl -v`, what does a line that starts with `>` show?
+  options:
+  - id: a
+    text: A line of the response that the server sent.
+    explanation: Response lines start with `<`.
+  - id: b
+    text: A note from curl itself, such as the connection attempt.
+    explanation: Notes from curl start with `*`.
+  - id: c
+    text: A line of the request that curl sent to the server.
+    explanation: Correct. `>` marks data that curl sent.
+  - id: d
+    text: An error from the operating system.
+    explanation: curl marks no line that way; errors appear as `*` notes and a `curl:` line.
+  correct_option: c
+  explanation: '`>` marks the request, `<` the response and `*` notes from curl.'
+- id: ats159-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the parts of the request line.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: What does the request line `GET /logs/ HTTP/1.1` hold?
+  options:
+  - id: a
+    text: The method, the path and the HTTP version.
+    explanation: Correct. The request line names what to do, which resource, and the version.
+  - id: b
+    text: The status code, the reason phrase and the version.
+    explanation: Those make up the status line of a response.
+  - id: c
+    text: The host, the port and the method.
+    explanation: The host and the port go in the `Host` header.
+  - id: d
+    text: The content type, the length and the body.
+    explanation: Those are headers and the body.
+  correct_option: a
+  explanation: The request line is method, path and version.
+- id: ats159-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the Host header.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: Why does a request carry the `Host` header?
+  options:
+  - id: a
+    text: It names the client program that sends the request.
+    explanation: That is the `User-Agent` header.
+  - id: b
+    text: It names the site and port the client wants, so one server can host several sites on one address.
+    explanation: Correct. The server uses `Host` to pick the site.
+  - id: c
+    text: It tells the server which kind of body the client sends.
+    explanation: That is `Content-Type`.
+  - id: d
+    text: It opens the TCP connection to the server.
+    explanation: TCP opens the connection before any HTTP is sent.
+  correct_option: b
+  explanation: '`Host` names the site; one address can serve many sites.'
+- id: ats159-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a connection failure from an HTTP error.
+  source_readings:
+  - sections/section-010/module-10/course-010-requests-and-responses.md
+  prompt: '`curl -v` prints only lines that start with `*`, ending with `Connection refused`. What is true?'
+  options:
+  - id: a
+    text: The server answered with a 4xx error.
+    explanation: An HTTP error would show a status line marked `<`.
+  - id: b
+    text: The request was sent, but the body was empty.
+    explanation: No `>` line means no request was sent.
+  - id: c
+    text: 'No HTTP was exchanged: the host answered, but no program listens on that port.'
+    explanation: Correct. The TCP connection failed before HTTP started.
+  - id: d
+    text: The server is overloaded and sent 503.
+    explanation: A 503 is an HTTP answer with a status line.
+  correct_option: c
+  explanation: Any status code proves the server answered; `Connection refused` means no HTTP at all.
+- id: ats159-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Classify status codes by their first digit.
+  source_readings:
+  - sections/section-010/module-10/course-020-status-codes-and-headers.md
+  prompt: A server answers `404 Not Found`. Which class does the code belong to?
+  options:
+  - id: a
+    text: Success
+    explanation: Success codes start with 2.
+  - id: b
+    text: Redirection
+    explanation: Redirection codes start with 3.
+  - id: c
+    text: Server error
+    explanation: Server errors start with 5.
+  - id: d
+    text: Client error
+    explanation: 'Correct. Codes that start with 4 are client errors: the request must change.'
+  correct_option: d
+  explanation: 'The first digit gives the class: 2 success, 3 redirection, 4 client error, 5 server error.'
+- id: ats159-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a redirect.
+  source_readings:
+  - sections/section-010/module-10/course-020-status-codes-and-headers.md
+  prompt: '`curl -i` shows `HTTP/1.1 301 Moved Permanently`. Which header tells you the new address?'
+  options:
+  - id: a
+    text: '`Location`'
+    explanation: Correct. A 3xx response names the new address in `Location`.
+  - id: b
+    text: '`Host`'
+    explanation: '`Host` is a request header.'
+  - id: c
+    text: '`Content-Type`'
+    explanation: '`Content-Type` names the kind of body.'
+  - id: d
+    text: '`Server`'
+    explanation: '`Server` names the server program.'
+  correct_option: a
+  explanation: Redirects carry the target in `Location`; `curl -L` follows it.
+- id: ats159-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the right curl option.
+  source_readings:
+  - sections/section-010/module-10/course-020-status-codes-and-headers.md
+  prompt: A server answers `HEAD` requests with a different status than `GET` requests. Which command shows the headers of a real `GET` request together with the body?
+  options:
+  - id: a
+    text: '`curl -I`'
+    explanation: '`-I` sends a `HEAD` request.'
+  - id: b
+    text: '`curl -L`'
+    explanation: '`-L` follows redirects; it does not print headers.'
+  - id: c
+    text: '`curl -i`'
+    explanation: Correct. `-i` sends `GET` and prints the headers before the body.
+  - id: d
+    text: '`curl -s`'
+    explanation: '`-s` only hides the progress meter.'
+  correct_option: c
+  explanation: '`-I` sends HEAD; `-i` shows the headers of a GET.'
+- id: ats159-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain HTTPS.
+  source_readings:
+  - sections/section-010/module-10/course-020-status-codes-and-headers.md
+  prompt: How does HTTPS differ from HTTP?
+  options:
+  - id: a
+    text: HTTPS uses other methods and status codes.
+    explanation: The methods and status codes are the same.
+  - id: b
+    text: HTTPS sends the same HTTP requests and responses inside an encrypted TLS connection, usually on port 443.
+    explanation: Correct. Only the connection around HTTP changes.
+  - id: c
+    text: HTTPS sends no headers.
+    explanation: HTTPS requests and responses have the same headers.
+  - id: d
+    text: HTTPS needs no TCP connection.
+    explanation: HTTPS over TLS runs on a TCP connection.
+  correct_option: b
+  explanation: HTTPS = HTTP inside TLS, usually port 443.

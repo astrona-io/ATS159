@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats159-010-02
+course_id: ATS159
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Proxies And Load Balancers
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats159-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a reverse proxy does.
+  source_readings:
+  - sections/section-010/module-20/course-010-reverse-proxies.md
+  prompt: What does a reverse proxy do?
+  options:
+  - id: a
+    text: It sends the requests of clients in a company network out to the internet.
+    explanation: That is a forward proxy.
+  - id: b
+    text: It receives requests from clients and sends each one on to a backend server, then returns the answer.
+    explanation: Correct. The client talks only to the proxy.
+  - id: c
+    text: It turns HTTP requests into DNS queries.
+    explanation: A proxy passes HTTP requests on as HTTP.
+  - id: d
+    text: It encrypts every packet between two routers.
+    explanation: That describes a VPN, not a reverse proxy.
+  correct_option: b
+  explanation: A reverse proxy receives requests and passes them to backends.
+- id: ats159-010-02-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Count the connections of a proxied request.
+  source_readings:
+  - sections/section-010/module-20/course-010-reverse-proxies.md
+  prompt: A client sends one request through a reverse proxy to a backend. How many TCP connections does that use?
+  options:
+  - id: a
+    text: One, from the client to the backend.
+    explanation: The client never connects to the backend.
+  - id: b
+    text: None; HTTP needs no TCP connection.
+    explanation: HTTP/1.1 runs on TCP.
+  - id: c
+    text: 'Two: one from the client to the proxy, and one from the proxy to the backend.'
+    explanation: Correct. Each side can fail on its own.
+  - id: d
+    text: Three, one for each header.
+    explanation: Headers travel inside the connection.
+  correct_option: c
+  explanation: A proxied request uses one connection on each side of the proxy.
+- id: ats159-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check an nginx configuration safely.
+  source_readings:
+  - sections/section-010/module-20/course-010-reverse-proxies.md
+  prompt: Which command checks the nginx configuration for errors before you reload it?
+  options:
+  - id: a
+    text: '`sudo nginx -t`'
+    explanation: Correct. It tests the whole configuration and names any broken file and line.
+  - id: b
+    text: '`sudo nginx -v`'
+    explanation: '`-v` prints the version.'
+  - id: c
+    text: '`curl -t http://127.0.0.1/`'
+    explanation: curl does not read the nginx configuration.
+  - id: d
+    text: '`sudo systemctl status nginx`'
+    explanation: This shows the state of the service, not whether new files are valid.
+  correct_option: a
+  explanation: Run `nginx -t` before every reload.
+- id: ats159-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain X-Forwarded-For.
+  source_readings:
+  - sections/section-010/module-20/course-010-reverse-proxies.md
+  prompt: A backend behind nginx logs `127.0.0.1` or the proxy address for every request. What fixes this?
+  options:
+  - id: a
+    text: Add `listen 8080` to the proxy.
+    explanation: The port of the proxy does not change what the backend sees.
+  - id: b
+    text: Run the backend as root.
+    explanation: The user of the backend does not matter here.
+  - id: c
+    text: Use `curl -L` on the client.
+    explanation: '`-L` follows redirects.'
+  - id: d
+    text: Add `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` and let the backend read that header.
+    explanation: Correct. The header carries the client address to the backend.
+  correct_option: d
+  explanation: The backend sees the proxy connection; the client address goes in X-Forwarded-For.
+- id: ats159-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the default load balancing method.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: An nginx `upstream` block lists two servers and no method. How does nginx spread the requests?
+  options:
+  - id: a
+    text: 'Round robin: each request goes to the next server.'
+    explanation: Correct. Round robin is the default.
+  - id: b
+    text: Every request goes to the first server until it fails.
+    explanation: nginx uses both servers.
+  - id: c
+    text: Each client always goes to the same server.
+    explanation: That is `ip_hash`, which you must set.
+  - id: d
+    text: nginx sends each request to both servers.
+    explanation: Each request goes to one server.
+  correct_option: a
+  explanation: Without another method, nginx uses round robin.
+- id: ats159-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a 502 Bad Gateway.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: A load balancer answers `502 Bad Gateway`, and its error log says `no live upstreams`. Where is the problem?
+  options:
+  - id: a
+    text: The client sent a wrong path.
+    explanation: A wrong path gives a 4xx code.
+  - id: b
+    text: Nothing listens on port 80 of the proxy.
+    explanation: Then the client gets `Connection refused`, not a status code.
+  - id: c
+    text: No backend server behind the proxy answers.
+    explanation: Correct. The proxy works, but every server of the group is down.
+  - id: d
+    text: The DNS name of the client is unknown.
+    explanation: The proxy does not look up the client.
+  correct_option: c
+  explanation: 502 with "no live upstreams" points at the backends.
+- id: ats159-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain retries to another backend.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: One of two backends stops. Requests through nginx still work. Where can you see that a backend failed?
+  options:
+  - id: a
+    text: In the status code the client gets, which is now 503.
+    explanation: The client still gets 200 because nginx retried.
+  - id: b
+    text: In `/var/log/nginx/error.log`, as a `connect() failed` line naming the backend.
+    explanation: Correct. The client never sees the failure.
+  - id: c
+    text: In the `Server` header of the response.
+    explanation: '`Server` names the proxy.'
+  - id: d
+    text: Nowhere; nginx records nothing.
+    explanation: nginx writes the failure to its error log.
+  correct_option: b
+  explanation: nginx hides a failed backend from the client and logs it.
+- id: ats159-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare layer 4 and layer 7 load balancing.
+  source_readings:
+  - sections/section-010/module-20/course-020-load-balancing.md
+  prompt: What can a layer 7 load balancer do that a layer 4 load balancer cannot?
+  options:
+  - id: a
+    text: Send TCP connections to several servers.
+    explanation: Both kinds can do that.
+  - id: b
+    text: Balance a database protocol.
+    explanation: Layer 4 balancing works for any TCP protocol.
+  - id: c
+    text: Work without an IP address.
+    explanation: Both need addresses.
+  - id: d
+    text: Choose a backend by the HTTP path or a header, and answer with a status code such as 502.
+    explanation: Correct. Only a layer 7 load balancer reads HTTP.
+  correct_option: d
+  explanation: Layer 7 reads HTTP; layer 4 only passes TCP connections on.
